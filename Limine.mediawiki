@@ -1,0 +1,16 @@
+= Bootloader (Limine) =
+
+XLD OS relies on the **Limine** bootloader protocol to initialize the hardware and load the kernel into memory.
+
+== Configuration (`limine.cfg`) ==
+The system expects a configuration file instructing Limine to load the `kernel.elf` file. It supports both BIOS and UEFI boot modes.
+
+== Kernel Requests ==
+The kernel communicates with the bootloader using a request-response mechanism located in the `.limine_requests` section.
+
+* **Framebuffer Request:** Requests a high-resolution linear framebuffer for graphics (used by `graphics.c`).
+* **Memory Map Request:** Asks for a map of physical memory regions (Usable, Reserved, ACPI) to initialize the [[Memory Management|PMM]].
+* **HHDM Request:** Requests the **Higher Half Direct Map** offset. This is critical for the kernel to access physical memory directly by adding a constant offset (`0xFFFF...`) to physical addresses.
+
+== Entry Point ==
+Limine jumps to the kernel entry point (defined in `linker.ld`), passing the responses to these requests, which are then parsed in `kmain`.
