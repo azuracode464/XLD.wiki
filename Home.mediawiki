@@ -1,0 +1,22 @@
+__NOTOC__
+= Welcome to the XLD OS Wiki =
+
+'''XLD OS''' is a 64-bit (x86_64) operating system developed from scratch, focused on learning, performance, and compatibility with modern standards.
+
+== Key Features ==
+* **Architecture:** 64-bit (x86_64) Long Mode.
+* **Bootloader:** [[Limine]] compatible.
+* **Kernel:** Monolithic, written in C and Assembly.
+* **Multitasking:** Priority Scheduler (Based on the Linux 0.11 algorithm).
+* **File System:** Support for [[FAT32]] and [[VFS]] (Virtual File System).
+* **Binaries:** 64-bit [[ELF]] executable loader.
+* **Drivers:** ATA PIO (Disk), PS/2 (Keyboard), Serial (Debug).
+
+== Developer Documentation ==
+* [[System Calls]] - How user programs talk to the Kernel.
+* [[Memory Management]] - PMM and VMM internals.
+* [[File System]] - How VFS and mounting work.
+* [[Roadmap]] - The future of XLD.
+
+----
+''Wiki automatically generated for XLD OS.''
