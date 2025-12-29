@@ -1,0 +1,51 @@
+= System Calls =
+
+XLD OS uses the `syscall` instruction for transitions between User Mode (Ring 3) and Kernel Mode (Ring 0).
+
+== Calling Convention ==
+* **Interrupt:** `syscall` instruction (LSTAR MSR configured).
+* **Syscall Number:** `RAX` register.
+* **Arguments:** `RDI`, `RSI`, `RDX`, `R10`, `R8`, `R9`.
+* **Return Value:** `RAX` register.
+
+== Syscall Table ==
+
+{| class="wikitable"
+! ID (RAX) !! Name !! Arguments !! Description
+|-
+| 0 || [[sys_read]] || RDI=fd, RSI=buf, RDX=count || Reads data from an open file.
+|-
+| 1 || [[sys_write]] || RDI=fd, RSI=buf, RDX=count || Writes data to the console or file. (Currently supports stdout/stderr).
+|-
+| 2 || [[sys_open]] || RDI=path, RSI=flags || Opens a file and returns the File Descriptor (FD).
+|-
+| 3 || [[sys_close]] || RDI=fd || Closes a file descriptor.
+|-
+| 24 || [[sys_yield]] || None || Yields the remaining CPU time to the next process (Cooperative Multitasking).
+|-
+| 60 || [[sys_exit]] || RDI=code || Terminates the current process with a status code.
+|}
+
+== Assembly Example (NASM) ==
+
+<syntaxhighlight lang="asm">
+section .data
+    msg db "Hello XLD OS!", 0xA
+    len equ $ - msg
+
+section .text
+global _start
+
+_start:
+    ; sys_write(1, msg, len)
+    mov rax, 1        ; ID sys_write
+    mov rdi, 1        ; File Descriptor 1 (stdout)
+    mov rsi, msg      ; Buffer
+    mov rdx, len      ; Length
+    syscall
+
+    ; sys_exit(0)
+    mov rax, 60       ; ID sys_exit
+    mov rdi, 0        ; Error code
+    syscall
+</syntaxhighlight>
