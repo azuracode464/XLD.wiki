@@ -1,0 +1,19 @@
+= VFS (Virtual File System) =
+
+The **VFS** layer abstracts the underlying filesystem details, providing a unified interface (`open`, `read`, `write`) for the kernel and user programs.
+
+== The "Auto-Bind" Mechanism ==
+A unique feature of XLD OS is the automatic root binding:
+# The physical disk is mounted at `/mnt`.
+# The VFS automatically binds the root `/` to `/mnt`.
+# **Result:** A user accessing `/root/hello.txt` is transparently redirected to the physical path `/mnt/root/hello.txt`.
+
+== Structures ==
+* **Mount Points:** A linked list of mounted filesystems (`struct vfs_mount`).
+* **File Handles:** Represents an open file instance (`struct vfs_file`), storing the current offset and access mode (Read/Write).
+
+== Operations ==
+The VFS translates generic syscalls into specific driver calls:
+* `vfs_open` -> `fat32_open`
+* `vfs_read` -> `fat32_read`
+* `vfs_mkdir` -> `fat32_mkdir`
