@@ -1,0 +1,18 @@
+= ELF Loader =
+
+The **ELF** (Executable and Linkable Format) loader is responsible for parsing binary programs and setting up their execution environment.
+
+== Supported Format ==
+* **Class:** ELF64 (64-bit).
+* **Endian:** Little Endian.
+* **Type:** `ET_EXEC` (Static Executables). Dynamic linking (`.so`) is not yet supported.
+
+== Loading Process ==
+# **Header Validation:** Checks the magic bytes (`0x7F 'E' 'L' 'F'`) and architecture (x86_64).
+# **Address Space Creation:** Creates a new PML4 (Page Table) for the process. This PML4 copies the kernel-space mappings (Higher Half) but keeps User Space empty.
+# **Segment Loading:** Iterates through Program Headers (`PT_LOAD`).
+#* Allocates physical pages via [[Memory Management|PMM]].
+#* Maps them to the Virtual Address specified in the ELF file.
+#* Copies code/data from the file to memory.
+#* Zeroes out BSS sections (uninitialized data).
+# **Stack Setup:** Allocates and maps a User Stack at `0x40000000` (1GB mark).
