@@ -1,0 +1,25 @@
+= Roadmap =
+
+The development goals for **XLD OS** to reach version 1.0.
+
+== Phase 1: Core Stability (Current) ==
+* [x] Long Mode (64-bit) Boot.
+* [x] Basic Memory Management (PMM/VMM).
+* [x] Priority-based Scheduler.
+* [x] FAT32 Read/Write.
+* [x] ELF Loading.
+
+== Phase 2: User Space Expansion ==
+* [ ] **Input:** Implement PS/2 Mouse driver.
+* [ ] **Shell:** Expand the command-line interpreter (commands like `ls`, `cat`, `echo`).
+* [ ] **Multitasking API:** Implement `fork()` and `execve()` system calls.
+* [ ] **Standard Library:** Port a small C library (libc) like newlib or write a custom `mini-libc`.
+
+== Phase 3: Graphics & GUI ==
+* [ ] **Video:** fully utilize the Limine Framebuffer.
+* [ ] **Window Manager:** Create a compositing window manager.
+* [ ] **UI Toolkit:** A basic library to draw buttons and windows.
+
+== Phase 4: Self-Hosting ==
+* [ ] Port GCC or TCC (Tiny C Compiler).
+* [ ] Compile XLD OS inside XLD OS.
