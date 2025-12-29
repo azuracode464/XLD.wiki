@@ -1,0 +1,20 @@
+= Memory Management =
+
+XLD utilizes a hybrid system for managing physical and virtual memory.
+
+== Physical Memory (PMM) ==
+The **Physical Memory Manager** uses a **Bitmap** system to track free 4KB pages.
+* **Location:** The Bitmap is dynamically allocated based on the Limine memory map.
+* **Optimization:** Features a stack cache (`frames_stack`) for fast single-page allocations.
+* **Offset:** Uses HHDM (Higher Half Direct Map) for fast access.
+
+== Virtual Memory (VMM) ==
+The **Virtual Memory Manager** handles the 4-level page tables (PML4).
+* **Kernel Space:** Mapped in the Higher Half.
+* **User Space:** Mapped in the lower half (0x0000... to 0x00007FFFFFFFFFFF).
+* **User Stack:** Located at `0x40000000` (1GB) and grows downwards.
+
+== Kernel Heap (KMalloc) ==
+The heap allocator (`kmalloc`) uses Linked Lists with magic headers (`KMB`) for corruption detection.
+* **Minimum Size:** 16 bytes.
+* **Alignment:** 16 bytes.
